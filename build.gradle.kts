@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "io.github.darkstar085"
-version = "1.0.1"
+version = "1.0.2"
 
 signing {
     val signingKey = providers.environmentVariable("SIGNING_KEY").orNull

@@ -1,48 +1,42 @@
 # Jaudiotagger Kotlin
 
-**Kotlin Multiplatform audio metadata library** for reading, editing, and writing audio tags across
-Android and JVM.
+Kotlin Multiplatform audio metadata library for reading, editing, and writing audio tags on Android and the JVM.
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.darkstar085/jaudiotagger-kt)](https://central.sonatype.com/artifact/io.github.darkstar085/jaudiotagger-kt)
 [![License](https://img.shields.io/badge/License-LGPL--2.1-blue.svg)](LICENSE)
 [![GitHub Release](https://img.shields.io/github/v/release/Darkstar085/Jaudiotagger-kotlin?display_name=tag)](https://github.com/Darkstar085/Jaudiotagger-kotlin/releases)
 
-> Read audio metadata. Change it. Write it back — from shared Kotlin code.
+## Features
 
-## ✨ Features
+- Targets Android (API 21+) and JVM from shared `commonMain` code
+- Reads and writes tags and technical audio properties
+- Works with Android MediaStore and Storage Access Framework (SAF) via file-descriptor I/O
+- Avoids runtime reflection
 
-- Kotlin Multiplatform — Android and JVM
-- Shared metadata parsing and writing through `commonMain`
-- Read and write audio tags and properties
-- Android MediaStore / SAF support
-- File-descriptor based Android I/O
-- No runtime reflection
-- Maven Central distribution
+## Installation
 
-## 🚀 Installation
-
-Jaudiotagger Kotlin is available from Maven Central.
+Add the dependency from Maven Central:
 
 ```kotlin
 dependencies {
-    implementation("io.github.darkstar085:jaudiotagger-kt:1.0.1")
+    implementation("io.github.darkstar085:jaudiotagger-kt:1.0.2")
 }
 ```
 
-For Kotlin Multiplatform:
+For Kotlin Multiplatform projects:
 
 ```kotlin
 kotlin {
     sourceSets {
         commonMain.dependencies {
-            implementation("io.github.darkstar085:jaudiotagger-kt:1.0.1")
+            implementation("io.github.darkstar085:jaudiotagger-kt:1.0.2")
         }
     }
 }
 ```
 
-## 🎵 Usage
+## Usage
 
 ```kotlin
 import kotlinx.io.files.Path
@@ -56,37 +50,25 @@ println(file.properties.duration)
 println(file.tag.first(FieldKey.ARTIST))
 
 file.tag.set(FieldKey.TITLE, "New title")
-
 AudioTagger.write(path, file.tag)
 ```
 
-The typical workflow is:
+## Android
 
-**Read → inspect → modify → write**
+`FileDescriptorIo` lets you read and write tags directly through Android file descriptors, so you do not need to copy files out of MediaStore or SAF before editing them.
 
-## 📱 Android
+## Supported Platforms
 
-Android-specific file access is separated from the shared metadata implementation.
+| Platform | Support |
+| --- | --- |
+| Android (API 21+) | Yes |
+| JVM | Yes |
 
-`FileDescriptorIo` allows metadata operations on files accessed through Android file descriptors,
-making the library suitable for **MediaStore** and **Storage Access Framework (SAF)** based
-applications.
+## Supported Formats
 
-Android supports **API 21+**.
+MP3, FLAC, Ogg Vorbis, Ogg Opus, MP4/M4A, WAV, AIFF, WMA/ASF, APE, WavPack, DSF, DFF, RealAudio
 
-## 🌍 Supported Platforms
-
-| Platform      | Support |
-|---------------|:-------:|
-| Android       |   ✅    |
-| JVM           |   ✅    |
-
-## 🎧 Supported Formats
-
-MP3 · FLAC · Ogg Vorbis · Ogg Opus · MP4/M4A · WAV · AIFF · WMA/ASF · APE · WavPack · DSF · DFF ·
-RealAudio
-
-## 🛠️ Build & Test
+## Build and Test
 
 ```bash
 # Run JVM tests
@@ -96,7 +78,7 @@ RealAudio
 ./gradlew bundleAndroidMainAar
 ```
 
-## 📦 Publishing
+## Publishing
 
 Maven coordinates:
 
@@ -104,13 +86,8 @@ Maven coordinates:
 io.github.darkstar085:jaudiotagger-kt:<version>
 ```
 
-Releases are published to **Maven Central**, with the Android AAR also available as
-a [GitHub Release asset](https://github.com/Darkstar085/Jaudiotagger-kotlin/releases).
+Releases are published to Maven Central, and the Android AAR is attached as a [GitHub Release asset](https://github.com/Darkstar085/Jaudiotagger-kotlin/releases).
 
-## 📄 License
+## License
 
-Jaudiotagger Kotlin is distributed under the **GNU Lesser General Public License v2.1**.
-
-See [LICENSE](LICENSE) for the complete license text.
-
-
+Distributed under the GNU Lesser General Public License v2.1. See [LICENSE](LICENSE).
