@@ -78,8 +78,7 @@ class OpusFfmpegCrossCheckTest {
             try {
                 val process =
                     ProcessBuilder("ffprobe", "-version").redirectErrorStream(true).start()
-                process.inputStream.readBytes()
-                process.waitFor() == 0
+                process.inputStream.readBytes().isNotEmpty() && process.waitFor() == 0
             } catch (_: Exception) {
                 false
             },
