@@ -65,14 +65,14 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api("org.jetbrains.kotlinx:kotlinx-io-core:0.9.1")
+            api("org.jetbrains.kotlinx:kotlinx-io-core:0.9.3")
         }
         commonTest.dependencies { implementation(kotlin("test")) }
         getByName("androidDeviceTest") {
             dependencies {
                 implementation(kotlin("test-junit"))
                 implementation("androidx.test:runner:1.7.0")
-                implementation("androidx.test.ext:junit:1.2.1")
+                implementation("androidx.test.ext:junit:1.3.0")
             }
         }
     }
