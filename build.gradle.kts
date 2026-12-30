@@ -1,14 +1,13 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
 
 plugins {
-    kotlin("multiplatform")
-    id("com.android.kotlin.multiplatform.library")
-    id("com.vanniktech.maven.publish")
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.android.kmp.library)
+    alias(libs.plugins.vanniktech.maven.publish)
     signing
 }
 
 group = "io.github.darkstar085"
-version = "1.0.2"
 
 signing {
     val signingKey = providers.environmentVariable("SIGNING_KEY").orNull
@@ -65,14 +64,14 @@ kotlin {
 
     sourceSets {
         commonMain.dependencies {
-            api("org.jetbrains.kotlinx:kotlinx-io-core:0.9.3")
+            api(libs.kotlinx.io.core)
         }
         commonTest.dependencies { implementation(kotlin("test")) }
         getByName("androidDeviceTest") {
             dependencies {
                 implementation(kotlin("test-junit"))
-                implementation("androidx.test:runner:1.7.0")
-                implementation("androidx.test.ext:junit:1.3.0")
+                implementation(libs.androidx.test.runner)
+                implementation(libs.androidx.test.ext.junit)
             }
         }
     }
