@@ -3,7 +3,6 @@ package org.jaudiotagger.kt.audio.ogg
 import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import org.jaudiotagger.kt.CannotWriteException
-import org.jaudiotagger.kt.audio.ogg.OggOpusTagWriter.MINIMUM_PADDING
 import org.jaudiotagger.kt.io.FileIo
 import org.jaudiotagger.kt.io.u
 import org.jaudiotagger.kt.tag.vorbiscomment.VorbisCommentCodec

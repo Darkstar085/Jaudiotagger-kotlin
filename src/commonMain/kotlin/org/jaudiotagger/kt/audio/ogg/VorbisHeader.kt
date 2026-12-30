@@ -35,7 +35,6 @@ internal object VorbisHeader {
  * followed by many audio packets.
  */
 internal enum class VorbisPacketType(val type: Int) {
-    AUDIO(0),
     IDENTIFICATION_HEADER(1),
     COMMENT_HEADER(3),
     SETUP_HEADER(5),

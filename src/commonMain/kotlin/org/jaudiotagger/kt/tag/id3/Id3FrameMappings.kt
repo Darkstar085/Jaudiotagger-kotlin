@@ -8,7 +8,7 @@ import org.jaudiotagger.kt.tag.FieldKey
  *
  * Generated from ID3v2xFieldKey/ID3v2xFrames in the Java sources; do not edit.
  */
-class Id3FrameKey(val frameId: String, val subId: String? = null, val isBinary: Boolean = false)
+class Id3FrameKey(val frameId: String, val subId: String? = null)
 
 internal val id3v24FrameKeys: Map<FieldKey, Id3FrameKey> = mapOf(
     FieldKey.ACOUSTID_FINGERPRINT to Id3FrameKey("TXXX", "Acoustid Fingerprint"),
@@ -53,7 +53,7 @@ internal val id3v24FrameKeys: Map<FieldKey, Id3FrameKey> = mapOf(
     FieldKey.CONDUCTOR_SORT to Id3FrameKey("TXXX", "CONDUCTOR_SORT"),
     FieldKey.COPYRIGHT to Id3FrameKey("TCOP"),
     FieldKey.COUNTRY to Id3FrameKey("TXXX", "Country"),
-    FieldKey.COVER_ART to Id3FrameKey("APIC", isBinary = true),
+    FieldKey.COVER_ART to Id3FrameKey("APIC"),
     FieldKey.CREDITS to Id3FrameKey("TXXX", "CREDITS"),
     FieldKey.CUSTOM1 to Id3FrameKey("COMM", "Songs-DB_Custom1"),
     FieldKey.CUSTOM2 to Id3FrameKey("COMM", "Songs-DB_Custom2"),
@@ -252,10 +252,6 @@ internal val id3v24FrameKeys: Map<FieldKey, Id3FrameKey> = mapOf(
     FieldKey.VERSION to Id3FrameKey("TXXX", "VERSION"),
     FieldKey.WORK_TYPE to Id3FrameKey("TXXX", "WORK_TYPE"),
     FieldKey.YEAR to Id3FrameKey("TDRC"),
-    FieldKey.WORK to Id3FrameKey("TIT1"),
-    FieldKey.GROUPING to Id3FrameKey("GRP1"),
-    FieldKey.WORK to Id3FrameKey("TXXX", "WORK"),
-    FieldKey.GROUPING to Id3FrameKey("TIT1"),
 )
 
 internal val id3v23FrameKeys: Map<FieldKey, Id3FrameKey> = mapOf(
@@ -301,7 +297,7 @@ internal val id3v23FrameKeys: Map<FieldKey, Id3FrameKey> = mapOf(
     FieldKey.CONDUCTOR_SORT to Id3FrameKey("TXXX", "CONDUCTOR_SORT"),
     FieldKey.COPYRIGHT to Id3FrameKey("TCOP"),
     FieldKey.COUNTRY to Id3FrameKey("TXXX", "Country"),
-    FieldKey.COVER_ART to Id3FrameKey("APIC", isBinary = true),
+    FieldKey.COVER_ART to Id3FrameKey("APIC"),
     FieldKey.CREDITS to Id3FrameKey("TXXX", "CREDITS"),
     FieldKey.CUSTOM1 to Id3FrameKey("COMM", "Songs-DB_Custom1"),
     FieldKey.CUSTOM2 to Id3FrameKey("COMM", "Songs-DB_Custom2"),
@@ -500,10 +496,6 @@ internal val id3v23FrameKeys: Map<FieldKey, Id3FrameKey> = mapOf(
     FieldKey.VERSION to Id3FrameKey("TXXX", "VERSION"),
     FieldKey.WORK_TYPE to Id3FrameKey("TXXX", "WORK_TYPE"),
     FieldKey.YEAR to Id3FrameKey("TYER"),
-    FieldKey.WORK to Id3FrameKey("TIT1"),
-    FieldKey.GROUPING to Id3FrameKey("GRP1"),
-    FieldKey.WORK to Id3FrameKey("TXXX", "WORK"),
-    FieldKey.GROUPING to Id3FrameKey("TIT1"),
 )
 
 internal val id3v22FrameKeys: Map<FieldKey, Id3FrameKey> = mapOf(
@@ -549,7 +541,7 @@ internal val id3v22FrameKeys: Map<FieldKey, Id3FrameKey> = mapOf(
     FieldKey.CONDUCTOR_SORT to Id3FrameKey("TXX", "CONDUCTOR_SORT"),
     FieldKey.COUNTRY to Id3FrameKey("TXX", "Country"),
     FieldKey.COPYRIGHT to Id3FrameKey("TCR"),
-    FieldKey.COVER_ART to Id3FrameKey("PIC", isBinary = true),
+    FieldKey.COVER_ART to Id3FrameKey("PIC"),
     FieldKey.CREDITS to Id3FrameKey("TXX", "CREDITS"),
     FieldKey.CUSTOM1 to Id3FrameKey("COM", "Songs-DB_Custom1"),
     FieldKey.CUSTOM2 to Id3FrameKey("COM", "Songs-DB_Custom2"),
@@ -742,8 +734,4 @@ internal val id3v22FrameKeys: Map<FieldKey, Id3FrameKey> = mapOf(
     ),
     FieldKey.WORK_TYPE to Id3FrameKey("TXX", "WORK_TYPE"),
     FieldKey.YEAR to Id3FrameKey("TYE"),
-    FieldKey.WORK to Id3FrameKey("TT1"),
-    FieldKey.GROUPING to Id3FrameKey("GP1"),
-    FieldKey.WORK to Id3FrameKey("TXX", "WORK"),
-    FieldKey.GROUPING to Id3FrameKey("TT1"),
 )

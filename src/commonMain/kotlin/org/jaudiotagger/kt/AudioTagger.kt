@@ -105,79 +105,23 @@ object AudioTagger {
         return withFileIo(path, readOnly = true) { read(it, format) }
     }
 
-    fun read(io: FileIo, format: AudioFormat): AudioFile = when (format) {
-        AudioFormat.FLAC -> AudioFile(
-            format = format,
-            properties = FlacInfoReader.read(io),
-            tag = FlacTagReader.read(io),
-        )
-
-        AudioFormat.OGG -> AudioFile(
-            format = format,
-            properties = OggFile.readProperties(io),
-            tag = OggFile.readTag(io),
-        )
-
-        AudioFormat.APE -> AudioFile(
-            format = format,
-            properties = MonkeyInfoReader.read(io),
-            tag = ApeTagIo.readTag(io),
-        )
-
-        AudioFormat.WAVPACK -> AudioFile(
-            format = format,
-            properties = WavPackInfoReader.read(io),
-            tag = ApeTagIo.readTag(io),
-        )
-
-        AudioFormat.REALAUDIO -> AudioFile(
-            format = format,
-            properties = RealFileReader.readProperties(io),
-            tag = RealFileReader.readTag(io),
-        )
-
-        AudioFormat.MP3 -> AudioFile(
-            format = format,
-            properties = Mp3InfoReader.read(io),
+    fun read(io: FileIo, format: AudioFormat): AudioFile {
+        val properties = readProperties(io, format)
+        val tag = when (format) {
+            AudioFormat.FLAC -> FlacTagReader.read(io)
+            AudioFormat.OGG -> OggFile.readTag(io)
+            AudioFormat.APE, AudioFormat.WAVPACK -> ApeTagIo.readTag(io)
+            AudioFormat.REALAUDIO -> RealFileReader.readTag(io)
             // ID3v2 is the primary tag; fall back to a trailing ID3v1
-            tag = Id3v2TagReader.read(io) ?: Id3v1TagIo.read(io) ?: Id3v1Tag(),
-        )
-
-        AudioFormat.DSF -> AudioFile(
-            format = format,
-            properties = DsfFile.readProperties(io),
-            tag = DsfFile.readTag(io) ?: Id3v2Tag(Id3v2Version.V24),
-        )
-
-        AudioFormat.DFF -> AudioFile(
-            format = format,
-            properties = DffFileReader.readProperties(io),
-            tag = DffFileReader.readTag(io) ?: Id3v2Tag(Id3v2Version.V24),
-        )
-
-        AudioFormat.WAV -> AudioFile(
-            format = format,
-            properties = WavInfoReader.read(io),
-            tag = WavTagIo.readTag(io),
-        )
-
-        AudioFormat.AIFF -> AudioFile(
-            format = format,
-            properties = AiffFile.readProperties(io),
-            tag = AiffFile.readTag(io) ?: Id3v2Tag(Id3v2Version.V23),
-        )
-
-        AudioFormat.MP4 -> AudioFile(
-            format = format,
-            properties = Mp4InfoReader.read(io),
-            tag = Mp4TagReader.read(io),
-        )
-
-        AudioFormat.WMA -> AudioFile(
-            format = format,
-            properties = AsfFile.readProperties(io),
-            tag = AsfFile.readTag(io),
-        )
+            AudioFormat.MP3 -> Id3v2TagReader.read(io) ?: Id3v1TagIo.read(io) ?: Id3v1Tag()
+            AudioFormat.DSF -> DsfFile.readTag(io) ?: Id3v2Tag(Id3v2Version.V24)
+            AudioFormat.DFF -> DffFileReader.readTag(io) ?: Id3v2Tag(Id3v2Version.V24)
+            AudioFormat.WAV -> WavTagIo.readTag(io)
+            AudioFormat.AIFF -> AiffFile.readTag(io) ?: Id3v2Tag(Id3v2Version.V23)
+            AudioFormat.MP4 -> Mp4TagReader.read(io)
+            AudioFormat.WMA -> AsfFile.readTag(io)
+        }
+        return AudioFile(format = format, properties = properties, tag = tag)
     }
 
     fun readProperties(path: Path): AudioProperties {

@@ -20,6 +20,9 @@ internal fun ByteArray.readInt32LE(offset: Int): Int =
     u(this[offset]) or (u(this[offset + 1]) shl 8) or
             (u(this[offset + 2]) shl 16) or (u(this[offset + 3]) shl 24)
 
+internal fun ByteArray.readInt64LE(offset: Int): Long =
+    (readInt32LE(offset).toUInt().toLong()) or (readInt32LE(offset + 4).toLong() shl 32)
+
 internal fun int32BE(value: Int): ByteArray = byteArrayOf(
     (value ushr 24).toByte(),
     (value ushr 16).toByte(),
@@ -33,6 +36,9 @@ internal fun int32LE(value: Int): ByteArray = byteArrayOf(
     (value ushr 16).toByte(),
     (value ushr 24).toByte(),
 )
+
+internal fun int64LE(value: Long): ByteArray =
+    ByteArray(8) { i -> (value ushr (8 * i)).toByte() }
 
 /** ISO-8859-1 decoding: one byte, one char. Needed for 4CC atom/chunk ids. */
 internal fun ByteArray.decodeLatin1(from: Int = 0, to: Int = size): String {

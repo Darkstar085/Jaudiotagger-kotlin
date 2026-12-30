@@ -5,6 +5,7 @@ import kotlinx.io.readByteArray
 import org.jaudiotagger.kt.AudioProperties
 import org.jaudiotagger.kt.CannotReadException
 import org.jaudiotagger.kt.io.FileIo
+import org.jaudiotagger.kt.io.ShiftData
 import org.jaudiotagger.kt.io.int32BE
 import org.jaudiotagger.kt.io.readFully
 import org.jaudiotagger.kt.io.readInt32BE
@@ -195,20 +196,8 @@ internal object AiffFile {
     }
 
     private fun shiftDown(io: FileIo, start: Long, end: Long) {
-        val buffer = ByteArray(1024 * 1024)
-        var readPos = end
-        var writePos = start
-        while (readPos < io.size) {
-            val chunk = minOf(buffer.size.toLong(), io.size - readPos).toInt()
-            io.position = readPos
-            val read = io.read(buffer, 0, chunk)
-            if (read <= 0) break
-            io.position = writePos
-            io.write(buffer, 0, read)
-            readPos += read
-            writePos += read
-        }
-        io.truncate(writePos)
+        io.position = end
+        ShiftData.shiftDataByOffsetToShrinkSpace(io, (end - start).toInt())
     }
 
     private fun patchFormSize(io: FileIo) {

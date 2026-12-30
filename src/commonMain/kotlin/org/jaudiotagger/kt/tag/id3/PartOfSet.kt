@@ -18,14 +18,6 @@ class PartOfSetValue(rawText: String = "") {
         if (rawText.isNotEmpty()) initFromValue(rawText)
     }
 
-    constructor(count: Int?, total: Int?) : this("") {
-        this.count = count
-        this.total = total
-        rawCount = count?.toString()
-        rawTotal = total?.toString()
-        resetValueFromCounts()
-    }
-
     private fun initFromValue(value: String) {
         rawTextValue = value
         val withTotal = TRACK_WITH_TOTAL.matchEntire(value)

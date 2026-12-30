@@ -1,6 +1,7 @@
 package org.jaudiotagger.kt.audio.ape
 
 import org.jaudiotagger.kt.io.FileIo
+import org.jaudiotagger.kt.io.ShiftData
 import org.jaudiotagger.kt.io.readFully
 import org.jaudiotagger.kt.tag.ape.ApeTag
 import org.jaudiotagger.kt.tag.ape.ApeTagCodec
@@ -207,20 +208,11 @@ internal object ApeTagIo {
     /** Removes [start, end) by shifting the remainder of the file down. */
     private fun removeRange(io: FileIo, start: Long, end: Long) {
         if (start < 0 || end <= start) return
-        val buffer = ByteArray(64 * 1024)
-        var readPos = end
-        var writePos = start
-        val fileLength = io.size
-        while (readPos < fileLength) {
-            val chunk = minOf(buffer.size.toLong(), fileLength - readPos).toInt()
-            io.position = readPos
-            val read = io.read(buffer, 0, chunk)
-            if (read <= 0) break
-            io.position = writePos
-            io.write(buffer, 0, read)
-            readPos += read
-            writePos += read
+        if (end >= io.size) {
+            io.truncate(start)
+            return
         }
-        io.truncate(writePos)
+        io.position = end
+        ShiftData.shiftDataByOffsetToShrinkSpace(io, (end - start).toInt())
     }
 }

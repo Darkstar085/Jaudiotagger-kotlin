@@ -31,6 +31,4 @@ object PictureTypes {
     )
 
     val size: Int get() = names.size
-
-    fun nameOf(id: Int): String? = names.getOrNull(id)
 }

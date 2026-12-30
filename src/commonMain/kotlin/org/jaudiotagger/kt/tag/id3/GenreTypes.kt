@@ -209,13 +209,4 @@ object GenreTypes {
         val index = names.indexOfFirst { it.equals(name, ignoreCase = true) }
         return if (index >= 0) index else null
     }
-
-    /** True when [value] is a standard ID3v1 genre id or name (for MP4 gnre atoms). */
-    fun isValidMp4Genre(value: String): Boolean {
-        value.toShortOrNull()?.let { genreVal ->
-            if ((genreVal - 1) <= MAX_STANDARD_GENRE_ID) return true
-        }
-        val id3GenreId = idOf(value)
-        return id3GenreId != null && id3GenreId <= MAX_STANDARD_GENRE_ID
-    }
 }

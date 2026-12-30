@@ -6,8 +6,10 @@ import org.jaudiotagger.kt.AudioProperties
 import org.jaudiotagger.kt.CannotReadException
 import org.jaudiotagger.kt.CannotWriteException
 import org.jaudiotagger.kt.io.FileIo
+import org.jaudiotagger.kt.io.int64LE
 import org.jaudiotagger.kt.io.readFully
 import org.jaudiotagger.kt.io.readInt32LE
+import org.jaudiotagger.kt.io.readInt64LE
 import org.jaudiotagger.kt.tag.id3.Id3v2Tag
 import org.jaudiotagger.kt.tag.id3.Id3v2TagReader
 import org.jaudiotagger.kt.tag.id3.Id3v2TagWriter
@@ -23,13 +25,7 @@ internal object DsfFile {
         28 // "DSD " + chunkSize(8) + fileLength(8) + metadataOffset(8)
     private const val FMT_HEADER_LENGTH = 12 // "fmt " + chunkSize(8)
 
-    private class DsdChunk(val chunkSize: Long, val fileLength: Long, val metadataOffset: Long)
-
-    private fun ByteArray.readInt64LE(offset: Int): Long =
-        (readInt32LE(offset).toUInt().toLong()) or (readInt32LE(offset + 4).toLong() shl 32)
-
-    private fun int64LE(value: Long): ByteArray =
-        ByteArray(8) { i -> (value ushr (8 * i)).toByte() }
+    private class DsdChunk(val chunkSize: Long, val metadataOffset: Long)
 
     private fun readDsdChunk(io: FileIo): DsdChunk {
         io.position = 0
@@ -40,7 +36,6 @@ internal object DsfFile {
         }
         return DsdChunk(
             chunkSize = header.readInt64LE(4),
-            fileLength = header.readInt64LE(12),
             metadataOffset = header.readInt64LE(20),
         )
     }

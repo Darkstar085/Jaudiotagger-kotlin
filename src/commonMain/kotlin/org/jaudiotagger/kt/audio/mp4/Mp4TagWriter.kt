@@ -25,7 +25,6 @@ internal object Mp4TagWriter {
 
     private const val TYPE_IMPLICIT = 0
     private const val TYPE_TEXT = 1
-    private const val TYPE_INTEGER = 21
     private const val TYPE_JPEG = 13
     private const val TYPE_PNG = 14
     private const val FREE_PADDING = 4000
