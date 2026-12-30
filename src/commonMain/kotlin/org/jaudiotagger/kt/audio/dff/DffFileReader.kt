@@ -90,7 +90,7 @@ internal object DffFileReader {
         val sampleCount: Long = if (isDst) {
             layout.dstFrames.toLong() / layout.dstRate * layout.sampleRate
         } else {
-            layout.dsdDataLength * (8 / layout.channels)
+            (layout.dsdDataLength.toDouble() * 8.0 / layout.channels).toLong()
         }
 
         return AudioProperties(

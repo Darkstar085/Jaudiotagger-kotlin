@@ -4,6 +4,7 @@ import kotlinx.io.Buffer
 import kotlinx.io.readByteArray
 import org.jaudiotagger.kt.AudioProperties
 import org.jaudiotagger.kt.CannotReadException
+import org.jaudiotagger.kt.CannotWriteException
 import org.jaudiotagger.kt.io.FileIo
 import org.jaudiotagger.kt.io.readFully
 import org.jaudiotagger.kt.io.readInt32LE
@@ -84,9 +85,17 @@ internal object DsfFile {
 
     fun writeTag(io: FileIo, tag: Id3v2Tag) {
         val dsd = readDsdChunk(io)
+        val audioEnd = findAudioEnd(io)
 
         // the tag chunk lives at the end of the file: truncate and rewrite it
-        val tagOffset = if (dsd.metadataOffset > 0) dsd.metadataOffset else io.size
+        val tagOffset = if (dsd.metadataOffset > 0) {
+            if (dsd.metadataOffset < audioEnd) {
+                throw CannotWriteException("DSF metadata offset ${dsd.metadataOffset} points inside audio data (ends at $audioEnd)")
+            }
+            dsd.metadataOffset
+        } else {
+            io.size
+        }
         io.truncate(tagOffset)
         io.position = tagOffset
 
@@ -104,9 +113,39 @@ internal object DsfFile {
     fun deleteTag(io: FileIo) {
         val dsd = readDsdChunk(io)
         if (dsd.metadataOffset <= 0) return
+        val audioEnd = findAudioEnd(io)
+        if (dsd.metadataOffset < audioEnd) {
+            throw CannotWriteException("DSF metadata offset ${dsd.metadataOffset} points inside audio data (ends at $audioEnd)")
+        }
         io.truncate(dsd.metadataOffset)
         updateDsdChunk(io, fileLength = io.size, metadataOffset = 0)
         io.flush()
+    }
+
+    private fun findAudioEnd(io: FileIo): Long {
+        io.position = DSD_HEADER_LENGTH.toLong()
+        val fmtHeader = io.readFully(FMT_HEADER_LENGTH)
+        if (fmtHeader.decodeToString(0, 4) != "fmt ") {
+            throw CannotWriteException("Not a valid dsf file. Content does not include 'fmt ' chunk")
+        }
+        val fmtSize = fmtHeader.readInt64LE(4)
+        if (fmtSize < FMT_HEADER_LENGTH) {
+            throw CannotWriteException("Not a valid dsf file. 'fmt ' chunk too small")
+        }
+        val dataHeaderPos = DSD_HEADER_LENGTH.toLong() + fmtSize
+        if (dataHeaderPos + FMT_HEADER_LENGTH > io.size) {
+            throw CannotWriteException("Not a valid dsf file. Missing 'data' chunk")
+        }
+        io.position = dataHeaderPos
+        val dataHeader = io.readFully(FMT_HEADER_LENGTH)
+        if (dataHeader.decodeToString(0, 4) != "data") {
+            throw CannotWriteException("Not a valid dsf file. Content does not include 'data' chunk")
+        }
+        val dataSize = dataHeader.readInt64LE(4)
+        if (dataSize < FMT_HEADER_LENGTH) {
+            throw CannotWriteException("Not a valid dsf file. 'data' chunk too small")
+        }
+        return dataHeaderPos + dataSize
     }
 
     private fun updateDsdChunk(io: FileIo, fileLength: Long, metadataOffset: Long) {

@@ -114,8 +114,9 @@ internal object FlacTagWriter {
         // Jump over ID3 (if any) and the fLaC marker
         io.position = startOfFlacInFile + FlacStreamReader.FLAC_STREAM_IDENTIFIER_LENGTH
 
-        // STREAMINFO always goes first and is never the last block here
-        io.write(streamInfoBlock.header.bytes(asLastBlock = false))
+        // STREAMINFO is the last block when deleting tags from a file with no other metadata
+        val streamInfoIsLast = tag == null && otherBlocks.isEmpty() && padding == 0
+        io.write(streamInfoBlock.header.bytes(asLastBlock = streamInfoIsLast))
         io.write(streamInfoBlock.data)
 
         io.write(encodeTag(tag, blocksFollow = padding > 0 || otherBlocks.isNotEmpty()))

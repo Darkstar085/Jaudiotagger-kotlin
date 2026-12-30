@@ -49,7 +49,7 @@ internal object Mp4TagReader {
             val size = content.readInt32BE(pos)
             val boxId = content.decodeLatin1(pos + 4, pos + 8)
             if (size < 8 || pos + size > content.size) break
-            if (boxId != "data") {
+            if (boxId != "data" || size < 16) {
                 pos += size
                 continue
             }
@@ -108,9 +108,9 @@ internal object Mp4TagReader {
             if (size < 8 || pos + size > content.size) break
             when (boxId) {
                 // mean/name payloads start with 4 bytes of version/flags
-                "mean" -> issuer = content.decodeToString(pos + 12, pos + size)
-                "name" -> identifier = content.decodeToString(pos + 12, pos + size)
-                "data" -> value = content.decodeToString(pos + 16, pos + size)
+                "mean" -> if (size >= 12) issuer = content.decodeToString(pos + 12, pos + size)
+                "name" -> if (size >= 12) identifier = content.decodeToString(pos + 12, pos + size)
+                "data" -> if (size >= 16) value = content.decodeToString(pos + 16, pos + size)
             }
             pos += size
         }

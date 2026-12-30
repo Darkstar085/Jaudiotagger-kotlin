@@ -22,11 +22,11 @@ internal class XingFrame private constructor(buffer: ByteArray) {
         val flags = buffer.readInt32BE(4)
         isFrameCountPresent = (flags and 0x1) != 0
         var pos = 8
-        if (isFrameCountPresent) {
+        if (isFrameCountPresent && pos + 4 <= buffer.size) {
             frameCount = buffer.readInt32BE(pos)
             pos += 4
         }
-        if ((flags and 0x2) != 0) {
+        if ((flags and 0x2) != 0 && pos + 4 <= buffer.size) {
             audioSize = buffer.readInt32BE(pos)
             pos += 4
         }
