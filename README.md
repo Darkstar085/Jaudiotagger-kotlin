@@ -1,7 +1,7 @@
 # Jaudiotagger Kotlin
 
 **Kotlin Multiplatform audio metadata library** for reading, editing, and writing audio tags across
-Android, JVM, iOS, and macOS.
+Android and JVM.
 
 [![Kotlin](https://img.shields.io/badge/Kotlin-Multiplatform-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Maven Central](https://img.shields.io/maven-central/v/io.github.darkstar085/jaudiotagger-kt)](https://central.sonatype.com/artifact/io.github.darkstar085/jaudiotagger-kt)
@@ -12,7 +12,7 @@ Android, JVM, iOS, and macOS.
 
 ## ✨ Features
 
-- Kotlin Multiplatform — Android, JVM, iOS, and macOS
+- Kotlin Multiplatform — Android and JVM
 - Shared metadata parsing and writing through `commonMain`
 - Read and write audio tags and properties
 - Android MediaStore / SAF support
@@ -80,9 +80,6 @@ Android supports **API 21+**.
 |---------------|:-------:|
 | Android       |   ✅    |
 | JVM           |   ✅    |
-| iOS           |   ✅    |
-| iOS Simulator |   ✅    |
-| macOS ARM64   |   ✅    |
 
 ## 🎧 Supported Formats
 
@@ -97,9 +94,6 @@ RealAudio
 
 # Build Android AAR
 ./gradlew bundleAndroidMainAar
-
-# Verify macOS target
-./gradlew compileKotlinMacosArm64
 ```
 
 ## 📦 Publishing

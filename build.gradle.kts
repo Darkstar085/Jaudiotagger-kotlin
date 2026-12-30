@@ -1,5 +1,4 @@
 import org.jetbrains.kotlin.gradle.dsl.JvmTarget
-import org.jetbrains.kotlin.gradle.targets.native.tasks.KotlinNativeTest
 
 plugins {
     kotlin("multiplatform")
@@ -63,9 +62,6 @@ kotlin {
         }
     }
     jvm { compilerOptions { jvmTarget.set(JvmTarget.JVM_11) } }
-    macosArm64()
-    iosArm64()
-    iosSimulatorArm64()
 
     sourceSets {
         commonMain.dependencies {
@@ -95,7 +91,6 @@ val syncAndroidTestAssets = tasks.register<Sync>("syncAndroidTestAssets") {
 
 val testDataDir = rootProject.projectDir.resolve("testdata").absolutePath
 tasks.withType<Test>().configureEach { environment("TESTDATA_DIR", testDataDir) }
-tasks.withType<KotlinNativeTest>().configureEach { environment("TESTDATA_DIR", testDataDir) }
 tasks.matching { it.name == "mergeDebugAndroidTestAssets" }.configureEach {
     dependsOn(syncAndroidTestAssets)
 }
