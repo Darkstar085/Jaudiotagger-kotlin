@@ -211,7 +211,7 @@ internal object Id3v2TagWriter {
                         "image/jpeg", "image/jpg" -> "JPG"
                         "image/png" -> "PNG"
                         "image/gif" -> "GIF"
-                        else -> frame.mimeType.padEnd(3).substring(0, 3).uppercase()
+                        else -> frame.mimeType.removePrefix("image/").padEnd(3).substring(0, 3).uppercase()
                     }
                     out.write(Id3TextEncoding.ISO_8859_1.encode(format))
                 } else {

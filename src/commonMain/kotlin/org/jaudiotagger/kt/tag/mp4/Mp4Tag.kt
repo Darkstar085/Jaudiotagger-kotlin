@@ -167,7 +167,7 @@ class Mp4Tag : Tag {
     private fun setGenre(value: String) {
         items.removeAll { it is Mp4Item.Genre || (it is Mp4Item.Text && it.atomId == GENRE_CUSTOM_ATOM) }
         value.toShortOrNull()?.let { genreVal ->
-            if (genreVal <= GenreTypes.MAX_STANDARD_GENRE_ID) {
+            if (genreVal in 0..GenreTypes.MAX_STANDARD_GENRE_ID) {
                 items += Mp4Item.Genre(genreVal + 1)
                 return
             }

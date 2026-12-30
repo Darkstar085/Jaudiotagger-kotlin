@@ -32,6 +32,9 @@ object VorbisCommentCodec {
 
         val vendorLength = rawData.readInt32LE(pos)
         pos += 4
+        if (vendorLength < 0 || vendorLength > rawData.size - pos) {
+            throw CannotReadException("Invalid Vorbis comment vendor length: $vendorLength")
+        }
         tag.vendor = rawData.decodeToString(pos, pos + vendorLength)
         pos += vendorLength
 
@@ -65,7 +68,9 @@ object VorbisCommentCodec {
     internal fun commentListEnd(rawData: ByteArray): Int? {
         var pos = 0
         val vendorLength = rawData.readInt32LE(pos)
+        if (vendorLength < 0 || vendorLength > rawData.size - (pos + 4)) return null
         pos += 4 + vendorLength
+        if (pos + 4 > rawData.size) return null
 
         val userComments = rawData.readInt32LE(pos)
         pos += 4

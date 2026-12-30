@@ -57,7 +57,7 @@ internal object Id3v1TagIo {
         putFixedString(data, 63, 30, tag.album)
         putFixedString(data, 93, 4, tag.year)
         val track = tag.track
-        if (track != null) {
+        if (track != null && track in 1..255) {
             putFixedString(data, 97, 28, tag.comment)
             data[125] = 0
             data[126] = track.toByte()

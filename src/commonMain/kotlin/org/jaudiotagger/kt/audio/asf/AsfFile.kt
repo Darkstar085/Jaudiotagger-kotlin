@@ -432,7 +432,9 @@ internal object AsfFile {
         val header = readHeader(io)
         header.objects.removeAll {
             it.guid.contentEquals(GUID_CONTENT_DESCRIPTION) ||
-                    it.guid.contentEquals(GUID_EXT_CONTENT_DESCRIPTION)
+                    it.guid.contentEquals(GUID_EXT_CONTENT_DESCRIPTION) ||
+                    it.guid.contentEquals(GUID_METADATA) ||
+                    it.guid.contentEquals(GUID_METADATA_LIBRARY)
         }
         val extIndex = header.objects.indexOfFirst { it.guid.contentEquals(GUID_HEADER_EXTENSION) }
         if (extIndex >= 0) {

@@ -112,7 +112,7 @@ class AsfTag : Tag {
 
     override val artworks: List<Artwork>
         get() = internalDescriptors
-            .filter { it.name == PICTURE_DESCRIPTOR && it.valueType == AsfMetadataDescriptor.TYPE_BINARY }
+            .filter { it.name.equals(PICTURE_DESCRIPTOR, ignoreCase = true) && it.valueType == AsfMetadataDescriptor.TYPE_BINARY }
             .mapNotNull { decodePicture(it.content) }
 
     override fun addArtwork(artwork: Artwork) {
@@ -124,7 +124,7 @@ class AsfTag : Tag {
 
     override fun clearArtworks() {
         internalDescriptors.removeAll {
-            it.name == PICTURE_DESCRIPTOR && it.valueType == AsfMetadataDescriptor.TYPE_BINARY
+            it.name.equals(PICTURE_DESCRIPTOR, ignoreCase = true) && it.valueType == AsfMetadataDescriptor.TYPE_BINARY
         }
     }
 

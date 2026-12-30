@@ -7,7 +7,17 @@ package org.jaudiotagger.kt.io
 internal object ShiftData {
 
     /** Chunk size for copy operations; kept moderate for low-memory devices. */
-    const val CHUNK_SIZE = 1024 * 1024
+    private const val CHUNK_SIZE = 1024 * 1024
+
+    private fun readExact(io: FileIo, dest: ByteArray, length: Int): Int {
+        var total = 0
+        while (total < length) {
+            val n = io.read(dest, total, length - total)
+            if (n <= 0) break
+            total += n
+        }
+        return total
+    }
 
     /**
      * Shifts everything from the current [FileIo.position] to end of file forward by
@@ -15,7 +25,11 @@ internal object ShiftData {
      * Copies chunks starting from the end of the file so regions may overlap safely.
      */
     fun shiftDataByOffsetToMakeSpace(io: FileIo, offset: Int) {
-        val origFileSize = io.size
+        if (offset == 0) return
+        if (offset < 0) {
+            shiftDataByOffsetToShrinkSpace(io, -offset)
+            return
+        }
         val startPos = io.position
         val amountToBeWritten = io.size - startPos
         val count = amountToBeWritten / CHUNK_SIZE
@@ -27,7 +41,7 @@ internal object ShiftData {
 
         for (i in 0 until count) {
             io.position = readPos
-            val read = io.read(chunk, 0, CHUNK_SIZE)
+            val read = readExact(io, chunk, CHUNK_SIZE)
             io.position = writePos
             io.write(chunk, 0, read)
             readPos -= CHUNK_SIZE
@@ -37,13 +51,9 @@ internal object ShiftData {
         if (mod > 0) {
             val rest = ByteArray(mod.toInt())
             io.position = startPos
-            val read = io.read(rest)
+            val read = readExact(io, rest, rest.size)
             io.position = startPos + offset
             io.write(rest, 0, read)
-        }
-
-        if (offset < 0) {
-            io.truncate(origFileSize + offset)
         }
     }
 
@@ -53,6 +63,7 @@ internal object ShiftData {
      * because destination is always before source.
      */
     fun shiftDataByOffsetToShrinkSpace(io: FileIo, shrinkBy: Int) {
+        if (shrinkBy == 0) return
         val startPos = io.position
         val amountToBeWritten = io.size - startPos
         val count = amountToBeWritten / CHUNK_SIZE
@@ -64,7 +75,7 @@ internal object ShiftData {
 
         for (i in 0 until count) {
             io.position = readPos
-            val read = io.read(chunk, 0, CHUNK_SIZE)
+            val read = readExact(io, chunk, CHUNK_SIZE)
             io.position = writePos
             io.write(chunk, 0, read)
             readPos += CHUNK_SIZE
@@ -74,7 +85,7 @@ internal object ShiftData {
         if (mod > 0) {
             val rest = ByteArray(mod.toInt())
             io.position = readPos
-            val read = io.read(rest)
+            val read = readExact(io, rest, rest.size)
             io.position = writePos
             io.write(rest, 0, read)
         }

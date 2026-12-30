@@ -158,7 +158,8 @@ internal object Id3v2TagReader {
 
             id == "COMM" || id == "COM" || id == "USLT" || id == "ULT" -> {
                 val encoding = Id3TextEncoding.fromId(u(data[0]))
-                val language = Id3TextEncoding.ISO_8859_1.decode(data, 1, minOf(4, data.size))
+                if (data.size < 4) return Id3v2Frame.Unknown(id, data)
+                val language = Id3TextEncoding.ISO_8859_1.decode(data, 1, 4)
                 val (description, next) = readNulTerminated(data, 4, encoding)
                 Id3v2Frame.LanguageText(
                     id,
@@ -297,7 +298,7 @@ internal object Id3v2TagReader {
         return values.filter { it.isNotEmpty() }
     }
 
-    private fun String.trimNul(): String = trimEnd(' ')
+    private fun String.trimNul(): String = trimEnd('\u0000')
 
     private fun synchsafeToInt(data: ByteArray, offset: Int): Int =
         (u(data[offset]) shl 21) or (u(data[offset + 1]) shl 14) or

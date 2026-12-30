@@ -87,7 +87,7 @@ internal object Mp4TagReader {
                     tag.items += Mp4Item.Text(item.id, value.toString())
                 }
 
-                else -> tag.items += Mp4Item.Binary(item.id, content)
+                else -> tag.items += Mp4Item.Binary(item.id, content.copyOfRange(pos, pos + size))
             }
             parsedAny = true
             pos += size

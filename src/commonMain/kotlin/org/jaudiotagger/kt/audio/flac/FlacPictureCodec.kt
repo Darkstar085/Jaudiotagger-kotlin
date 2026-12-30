@@ -20,7 +20,7 @@ object FlacPictureCodec {
 
         val pictureType = rawData.readInt32BE(pos)
         pos += 4
-        if (pictureType >= PictureTypes.size) {
+        if (pictureType !in 0 until PictureTypes.size) {
             throw InvalidTagDataException(
                 "PictureType was:$pictureType but the maximum allowed is ${PictureTypes.size - 1}"
             )
