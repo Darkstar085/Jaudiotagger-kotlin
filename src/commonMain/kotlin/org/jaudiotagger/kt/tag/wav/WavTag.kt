@@ -77,6 +77,7 @@ class WavTag(
             FieldKey.COMPOSER to "IMUS",
             FieldKey.CONDUCTOR to "ITCH",
             FieldKey.LYRICIST to "IWRI",
+            FieldKey.ENCODED_BY to "IENC",
             FieldKey.ENCODER to "ISFT",
             FieldKey.RATING to "IRTD",
             FieldKey.ISRC to "ISRC",
